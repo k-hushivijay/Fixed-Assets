@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaUser, FaLock } from "react-icons/fa";
 import "../styles/Login.css";
 
 export default function Login({ onLogin }) {
@@ -11,9 +12,8 @@ export default function Login({ onLogin }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Replace with real authentication
     if (form.username === "admin" && form.password === "admin") {
-      onLogin(); // go to dashboard
+      onLogin();
     } else {
       setError("Invalid username or password");
     }
@@ -23,28 +23,41 @@ export default function Login({ onLogin }) {
     <div className="login-page">
       <div className="login-card">
         <h1 className="login-title">HCG</h1>
+
         <form onSubmit={handleSubmit} className="login-form">
-          <label>
-            Username
+          <div className="input-group">
+            <FaUser className="input-icon" />
             <input
+              type="text"
               name="username"
+              placeholder="Username"
               value={form.username}
               onChange={handleChange}
               required
             />
-          </label>
-          <label>
-            Password
+          </div>
+
+          <div className="input-group">
+            <FaLock className="input-icon" />
             <input
               type="password"
               name="password"
+              placeholder="Password"
               value={form.password}
               onChange={handleChange}
               required
             />
-          </label>
+          </div>
+
           {error && <div className="error">{error}</div>}
-          <button type="submit" className="login-button">Login</button>
+
+          <button type="submit" className="login-button">Sign In</button>
+
+          <div className="links">
+            <a href="#" className="forgot">Forgot password?</a>
+            <span className="divider">|</span>
+            <a href="#" className="register"> Register</a>
+          </div>
         </form>
       </div>
     </div>

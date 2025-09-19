@@ -3,52 +3,70 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #e9eef3;
+  background: linear-gradient(135deg, #8d959f, #c9ced6);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .login-card {
-  width: 340px;
-  padding: 2rem;
+  width: 350px;
+  padding: 2.5rem 2rem;
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  box-sizing: border-box; /* include padding in total width */
 }
 
 .login-title {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
   color: #0b3d91;
 }
 
-.login-form label {
-  display: block;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
+.input-group {
+  position: relative;      /* ✅ required so icons stay inside */
+  margin-bottom: 1.2rem;
 }
 
-.login-form input {
+.input-group input {
   width: 100%;
-  padding: 0.6rem;
-  margin-top: 0.3rem;
+  box-sizing: border-box;   /* keep inside the card */
+  padding: 0.8rem 0.8rem 0.8rem 2.5rem; /* left space for icon */
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #3a8ef6;
+  outline: none;
+}
+
+.input-icon {
+  position: absolute;       /* icon sits inside the group */
+  left: 12px;               /* distance from left edge of input */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  pointer-events: none;     /* icon won’t block input clicks */
 }
 
 .login-button {
   width: 100%;
-  padding: 0.7rem;
-  margin-top: 0.5rem;
+  padding: 0.8rem;
   background: #0b3d91;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.3s;
 }
 
 .login-button:hover {
-  background: #092f70;
+  background: #093075;
 }
 
 .error {
@@ -56,4 +74,24 @@
   color: #e63946;
   font-size: 0.85rem;
   text-align: center;
+}
+
+.links {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.links a {
+  color: #0b3d91;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.divider {
+  margin: 0 0.5rem;
+  color: #999;
 }
